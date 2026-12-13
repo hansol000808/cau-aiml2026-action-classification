@@ -1,0 +1,8 @@
+﻿clip_id,label,group,fps,frames,source_start_s,source_end_s,source,angle,keypoints,source_file,source_sha256
+personal_lunge,lunge,personal_primary,24.0,173,3.6,10.8,직접 촬영,측면,data/test_keypoints/lunge/personal_lunge.npz,KakaoTalk_20261212_171132971.mp4,d6762a7f6f4a00486a87a69eb4b3229133984443cf1ff439976b8893f62c70db
+personal_side,side,personal_primary,24.0,91,7.5,11.3,직접 촬영,정면,data/test_keypoints/side/personal_side.npz,KakaoTalk_20261212_170439908.mp4,c9a9a38abef1fc55ce6634edef4065daba1d7b3bf93f4ad117ec6c8c69c87b7e
+personal_squat,squat,personal_primary,24.0,173,7.0,14.2,직접 촬영,측면,data/test_keypoints/squat/personal_squat.npz,KakaoTalk_20261212_170834981.mp4,fe4b042b949c2c0e1376dea7093650140d617082048abae4a648891ddb7aae43
+personal_squat_oblique,squat,personal_extra,24.0,173,4.8,12.0,직접 촬영,사선,data/test_keypoints/squat/personal_squat_oblique.npz,KakaoTalk_20261212_172053018.mp4,bd80aefd46fd11b8577bf8b1d8c88bf789609cd6ece251d2bbd760015f0cd816
+hinge_side,side,hinge_external,23.996,188,39.0,46.8,Hinge Health,정면,data/test_keypoints/side/hinge_side.npz,hinge_side.mp4,f4cf187cd9f15a6f7f38a41fb57666a64ebca43d5ae7b5266d12569f3f1e797a
+hinge_squat,squat,hinge_external,23.997,137,39.3,45.0,Hinge Health,측면,data/test_keypoints/squat/hinge_squat.npz,hinge_squat.mp4,9c2c490f9d3a9a85964ebf61073f0768d44e25e0e2dbf757d42c6ea9d07e6183
+hinge_lunge,lunge,hinge_external,23.998,163,37.2,44.0,Hinge Health,측면,data/test_keypoints/lunge/hinge_lunge.npz,hinge_lunge.mp4,727367ee48856755a664618701a00b8542e54a864de85d1be0ec58988cb59d47

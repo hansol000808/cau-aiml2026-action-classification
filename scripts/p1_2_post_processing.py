@@ -1,3 +1,4 @@
+import argparse
 from pathlib import Path
 
 import numpy as np
@@ -42,7 +43,12 @@ def create_height_corrected_target(raw_seq):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--split", choices=["dev", "test", "all"], default="all")
+    selection = parser.parse_args().split
     for folder, split in [("raw_keypoints", "dev"), ("test_keypoints", "test")]:
+        if selection not in ("all", split):
+            continue
         paths = sorted((DATA_DIR / folder).glob("*/*.npz"))
         if not paths:
             raise FileNotFoundError(f"No keypoint files in {DATA_DIR / folder}")

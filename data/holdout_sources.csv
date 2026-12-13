@@ -1,0 +1,7 @@
+﻿clip_id,동작,출처,원본 제목,촬영 방향,시작(초),"종료(초, 미포함)",선정 기준,출처 페이지,원본 길이(초),원본 FPS,원본 해상도,구간 FPS,구간 프레임,30프레임 구간 수
+kspo_side,옆으로 다리 들기,국민체력100,직장인을 위한 운동프로그램(다리 부종 타파),"정면 사선, 높은 시점",793.6,797.6,양손을 허리에 둔 채 한 발을 옆으로 들어 올렸다가 내려놓음. 확대 장면과 양발 전환 제외.,https://www.kkgin.com/find/exercise-video/%EC%84%9C%EC%84%9C-%EC%98%86%EC%9C%BC%EB%A1%9C-%EB%8B%A4%EB%A6%AC-%EB%93%A4%EA%B8%B0_221fab1c66/,821.922,29.97,1920x1080,24.0,95,5
+physitrack_chair_side,옆으로 다리 들기,Physitrack,Standing Hip Abduction with support,"정면, 한 손으로 옆 의자 지지",0.12,2.92,"의자가 몸 옆에 있어 골반, 무릎과 양발이 모두 보임. 한쪽 다리를 옆으로 들고 제자리로 돌아오는 1회.",https://us.physitrack.com/home-exercise-video/standing-hip-abduction-with-support,10.0,25.0,1280x720,24.0,67,3
+dvids_squat,맨몸 스쿼트,DVIDS,Body Weight Squat,화면 오른쪽 사선,16.9,19.692,실내 운동실. 양발을 고정한 채 양팔을 앞으로 뻗으며 앉았다 일어남.,https://www.dvidshub.net/video/548443/body-weight-squat,32.633,29.97003,1024x576,24.0,67,3
+wh_squat,맨몸 스쿼트,Women’s Health,Squat,화면 왼쪽 사선,0,2.794,노란 배경의 스튜디오. 제자리에서 양 무릎을 함께 굽힌 뒤 일어남.,https://www.womenshealthmag.com/fitness/g30272452/exercises-at-home/,2.794,23.976024,1080x1080,23.976024,67,3
+dvids_lunge,전방 런지,DVIDS,Stationary Forward Lunge,화면 오른쪽 측면,14.15,17.567,한 발을 앞으로 내딛고 양 무릎을 굽힌 다음 앞발을 회수함. 반복 중 첫 회.,https://www.dvidshub.net/video/551832/stationary-forward-lunge,25.859,29.97003,1024x576,24.0,82,4
+wh_lunge,전방 런지,Women’s Health,Forward Lunge,화면 왼쪽 측면,0,3.42,한 발을 앞으로 내딛고 몸을 낮춘 다음 앞발을 원위치로 회수함.,https://www.womenshealthmag.com/fitness/g30272452/exercises-at-home/,3.42,23.976024,1080x1080,23.976024,82,4

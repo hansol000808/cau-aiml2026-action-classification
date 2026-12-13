@@ -1,109 +1,81 @@
-import argparse
-import json
-import sys
 from pathlib import Path
+from tempfile import NamedTemporaryFile
+import csv
+import json
 
-import matplotlib
 import numpy as np
 import torch
 
-from p2_create_dataset import create_sequences
-from p3_train_mlp import ActionMLP
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
+from motion_model import LABELS, load_model, predict_windows
+from p1_2_post_processing import load_raw_keypoints, smooth_motion, create_height_corrected_target
+from p2_create_dataset import SEQ_LENGTH
 
 ROOT = Path(__file__).resolve().parent.parent
-TEST_DIR = ROOT / "data" / "processed" / "test"
-LABEL_PATH = ROOT / "data" / "dataset" / "labels.json"
-MODEL_PATH = ROOT / "checkpoints" / "best_mlp.pth"
-RESULT_DIR = ROOT / "results"
-DISPLAY_NAMES = {"lunge": "Forward lunge", "side": "Side leg raise", "squat": "Squat"}
 
 
-def predict_video(model, device, path):
-    motion = np.load(path, allow_pickle=False)
-    windows = create_sequences(motion)
-    if len(windows) == 0:
-        raise ValueError(f"{path.name}: fewer than 30 detected frames")
-
-    inputs = torch.from_numpy(np.asarray(windows, dtype=np.float32)).to(device)
-    with torch.no_grad():
-        probabilities = torch.softmax(model(inputs), dim=1).mean(dim=0)
-    label_id = probabilities.argmax().item()
-    return motion, label_id, probabilities[label_id].item()
+def write_csv(path, rows):
+    with NamedTemporaryFile(mode="w", encoding="utf-8-sig", newline="",
+                            dir=path.parent, delete=False) as stream:
+        writer = csv.DictWriter(stream, fieldnames=rows[0].keys())
+        writer.writeheader()
+        writer.writerows(rows)
+        temporary = Path(stream.name)
+    temporary.replace(path)
 
 
-def save_results(matrix, label_names):
-    RESULT_DIR.mkdir(exist_ok=True)
-    total = int(matrix.sum())
-    correct = int(matrix.trace())
-    percentage = 100 * correct / total
-
-    fig, ax = plt.subplots(figsize=(7, 2.5), layout="constrained")
-    ax.barh([0], [100], color="#e8edf1")
-    ax.barh([0], [percentage], color="#227b78")
-    ax.set_xlim(0, 100)
-    ax.set_xticks([0, 25, 50, 75, 100])
-    ax.set_yticks([])
-    ax.set_xlabel("Accuracy (%)")
-    ax.set_title(f"Independent test accuracy: {correct}/{total} videos ({percentage:.1f}%)")
-    fig.savefig(RESULT_DIR / "accuracy.png", dpi=150)
-    plt.close(fig)
-
-    names = [DISPLAY_NAMES.get(name, name) for name in label_names]
-    fig, ax = plt.subplots(figsize=(6, 4.5), layout="constrained")
-    ax.imshow(matrix, cmap="Blues", vmin=0, vmax=matrix.max())
-    ax.set_xticks(range(len(names)), labels=names)
-    ax.set_yticks(range(len(names)), labels=names)
-    ax.set_xlabel("Predicted action")
-    ax.set_ylabel("Actual action")
-    ax.set_title(f"Confusion matrix ({total} independent test videos)")
-    for row, col in np.ndindex(matrix.shape):
-        count = int(matrix[row, col])
-        color = "white" if count > matrix.max() / 2 else "black"
-        ax.text(col, row, str(count), ha="center", va="center", color=color, fontsize=16)
-    fig.savefig(RESULT_DIR / "confusion_matrix.png", dpi=150)
-    plt.close(fig)
-    print(f"Test accuracy: {correct}/{total} videos ({percentage:.1f}%)")
+def labelled_scores(probabilities):
+    prediction = LABELS[int(np.argmax(probabilities))]
+    return {"prediction": prediction,
+            **{"p_" + name: float(value) for name, value in zip(LABELS, probabilities)}}
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Evaluate the baseline MLP on held-out videos.")
-    parser.add_argument("--view", type=Path, metavar="FILE.npy",
-                        help="Show one processed video and its prediction in Viser.")
-    args = parser.parse_args()
+    selection = ROOT / "results" / "selection.json"
+    if not selection.exists():
+        raise FileNotFoundError("Select the final model from validation results first.")
 
-    with LABEL_PATH.open(encoding="utf-8") as file:
-        labels = json.load(file)
-    label_names = sorted(labels, key=labels.get)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    model = ActionMLP(num_classes=len(labels)).to(device)
-    model.load_state_dict(torch.load(MODEL_PATH, map_location=device, weights_only=True))
-    model.eval()
+    with (ROOT / "data" / "test_manifest.csv").open(encoding="utf-8-sig", newline="") as file:
+        clips = list(csv.DictReader(file))
+    models = {role: load_model(ROOT / "checkpoints" / f"{role}.pt") for role in ("baseline", "final")}
+    video_rows, window_rows = [], []
+    torch.set_num_threads(1)
+    for clip in clips:
+        label = clip["label"]
+        frames, motion = load_raw_keypoints(ROOT / clip["keypoints"])
+        np.testing.assert_array_equal(frames, np.arange(int(clip["frames"])))
+        processed = create_height_corrected_target(smooth_motion(frames, motion))
+        fps, offset = float(clip["fps"]), float(clip["source_start_s"])
+        for role, model in models.items():
+            starts, probabilities = predict_windows(model, processed)
+            common = {"clip_id": clip["clip_id"], "group": clip["group"], "model": role, "label": label}
+            for start, scores in zip(starts, probabilities):
+                end = int(start) + SEQ_LENGTH
+                result = labelled_scores(scores)
+                window_rows.append({**common, "start_frame": int(start), "end_frame_exclusive": end,
+                                    "start_s": start / fps, "end_s": end / fps,
+                                    "source_start_s": offset + start / fps,
+                                    "source_end_s": offset + end / fps, **result,
+                                    "correct": int(result["prediction"] == label)})
+            result = labelled_scores(probabilities.mean(axis=0, dtype=np.float64))
+            hits = int(np.sum(probabilities.argmax(axis=1) == LABELS.index(label)))
+            video_rows.append({**common, "windows": len(starts), "correct_windows": hits,
+                               **result, "correct": int(result["prediction"] == label)})
 
-    if args.view:
-        sys.path.insert(0, str(ROOT))
-        from utils.viser_test import PoseViser
-
-        motion, prediction, score = predict_video(model, device, args.view)
-        print(f"{args.view.name}: predicted={label_names[prediction]}, score={score:.4f}")
-        viewer = PoseViser(fps=24)
-        viewer.server.gui.add_text("Predicted action", initial_value=label_names[prediction], disabled=True)
-        viewer.server.gui.add_number("Confidence", initial_value=score, disabled=True)
-        viewer.play_sequence(motion)
-        return
-
-    matrix = np.zeros((len(labels), len(labels)), dtype=int)
-    for actual in label_names:
-        paths = sorted((TEST_DIR / actual).glob("*.npy"))
-        if not paths:
-            raise FileNotFoundError(f"No processed test videos in {TEST_DIR / actual}. Run p1_2 first.")
-        for path in paths:
-            _, prediction, score = predict_video(model, device, path)
-            matrix[labels[actual], prediction] += 1
-            print(f"{path.name}: actual={actual}, predicted={label_names[prediction]}, score={score:.4f}")
-    save_results(matrix, label_names)
+    out = ROOT / "results" / "test"
+    out.mkdir(parents=True, exist_ok=True)
+    write_csv(out / "videos.csv", video_rows)
+    write_csv(out / "windows.csv", window_rows)
+    groups = {}
+    for group in sorted({clip["group"] for clip in clips}):
+        groups[group] = {}
+        for role in models:
+            rows = [row for row in video_rows if row["group"] == group and row["model"] == role]
+            correct = sum(row["correct"] for row in rows)
+            groups[group][role] = {"correct_videos": correct, "videos": len(rows),
+                                   "correct_windows": sum(row["correct_windows"] for row in rows),
+                                   "windows": sum(row["windows"] for row in rows)}
+            print(f"{group:18s} {role:9s} {correct}/{len(rows)} videos")
+    (out / "summary.json").write_text(json.dumps(groups, indent=2), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,16 @@
+﻿clip_id,split,label,nose_offset_median
+sworkit_squat,train,squat,0.21268924212073803
+physitrack_side,train,side,-0.07723990542953099
+physitrack_squat,train,squat,0.1774961957101893
+physitrack_lunge,train,lunge,-0.41722297079979664
+milsport_side,train,side,-0.03788765587557123
+sweat_squat,train,squat,0.2931451119112577
+sweat_lunge,train,lunge,0.2921792458017273
+kiss_side,train,side,-0.3990035270362638
+cleveland_lunge,train,lunge,0.2959757428177404
+kspo_side,new_holdout,side,-0.19410941000486573
+physitrack_chair_side,new_holdout,side,-0.028993186586413103
+dvids_squat,new_holdout,squat,0.12776085607902954
+wh_squat,new_holdout,squat,-0.1932768282261003
+dvids_lunge,new_holdout,lunge,0.21592364571232026
+wh_lunge,new_holdout,lunge,-0.3442702437650591

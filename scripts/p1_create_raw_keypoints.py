@@ -9,7 +9,7 @@ import numpy as np
 DATA_DIR = Path(__file__).resolve().parents[1] / "data"
 
 
-def extract_3d_keypoints(video_path, output_path):
+def extract_3d_keypoints(video_path, output_path, *, mirror=False):
     cap = cv2.VideoCapture(str(video_path))
     rows = []
     frame_idx = 0
@@ -28,6 +28,8 @@ def extract_3d_keypoints(video_path, output_path):
                 ok, frame = cap.read()
                 if not ok:
                     break
+                if mirror:
+                    frame = cv2.flip(frame, 1)
                 result = pose.process(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))
                 if result.pose_world_landmarks:
                     for index, point in enumerate(result.pose_world_landmarks.landmark):

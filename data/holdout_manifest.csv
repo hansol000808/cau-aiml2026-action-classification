@@ -1,0 +1,7 @@
+﻿clip_id,label,group,fps,frames,source_start_s,source_end_s,source,angle,keypoints,source_file,source_sha256
+kspo_side,side,new_holdout,24.0,95,793.6,797.6,국민체력100,"정면 사선, 높은 시점",data/holdout_keypoints/side/kspo_side.npz,kspo_side.mp4,b4e72941e8d2474196d85b532f1a631f9947ec1471c870788068be80616c4083
+physitrack_chair_side,side,new_holdout,24.0,67,0.12,2.92,Physitrack,"정면, 한 손으로 옆 의자 지지",data/holdout_keypoints/side/physitrack_chair_side.npz,physitrack_chair_side.mp4,088751d096d903bbecbc08e4d18ddda1dbb78f2b1fd6f9939eb21e083fc1ba3e
+dvids_squat,squat,new_holdout,24.0,67,16.9,19.692,DVIDS,화면 오른쪽 사선,data/holdout_keypoints/squat/dvids_squat.npz,dvids_squat.mp4,02d3fee6c8af14c0a27a14cf12a46c157f79bdaec487a0dda674cdbd28963956
+wh_squat,squat,new_holdout,23.976024,67,0,2.794458,Women’s Health,화면 왼쪽 사선,data/holdout_keypoints/squat/wh_squat.npz,wh_squat.mp4,c7b2d6936f5eced21e57d7fa622dd80a78c17f498e896821fc7308d8d9f04104
+dvids_lunge,lunge,new_holdout,24.0,82,14.15,17.567,DVIDS,화면 오른쪽 측면,data/holdout_keypoints/lunge/dvids_lunge.npz,dvids_lunge.mp4,e0d458cf10020a36ca44c5b2031f2edc12214a00d14ea21868603254f6c4e0ae
+wh_lunge,lunge,new_holdout,23.976024,82,0,3.420083,Women’s Health,화면 왼쪽 측면,data/holdout_keypoints/lunge/wh_lunge.npz,wh_lunge.mp4,6f8858e126e64fdcbd59bd7bdc1be51ef19eda09a4129e1109e80de7e9b77ce1

@@ -1,0 +1,13 @@
+﻿clip_id,label,split,fps,source_start_s,frames
+sworkit_side,side,val,24.0,0.9,155
+sworkit_squat,squat,train,24.0,0.0,161
+sworkit_lunge,lunge,val,24.0,0.0,127
+physitrack_side,side,train,24.0,15.8,182
+physitrack_squat,squat,train,24.0,2.2,305
+physitrack_lunge,lunge,train,24.0,16.5,137
+milsport_side,side,train,24.0,0.1,233
+sweat_squat,squat,train,24.0,0.0,108
+sweat_lunge,lunge,train,24.0,0.0,161
+kiss_side,side,train,23.98,4.8,176
+cleveland_squat,squat,val,24.0,12.0,200
+cleveland_lunge,lunge,train,24.0,15.0,166

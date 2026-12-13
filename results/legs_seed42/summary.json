@@ -1,0 +1,42 @@
+{
+  "variant": "legs",
+  "seed": 42,
+  "epoch": 15,
+  "val_loss": 0.038812681508716196,
+  "correct_windows": 28,
+  "n_windows": 28,
+  "correct_videos": 3,
+  "n_videos": 3,
+  "videos": [
+    {
+      "clip_id": "sworkit_lunge",
+      "label": "lunge",
+      "correct_windows": 7,
+      "windows": 7,
+      "prediction": "lunge",
+      "mean_p_lunge": 0.9919836861746651,
+      "mean_p_side": 0.003945075858999709,
+      "mean_p_squat": 0.004071265916406576
+    },
+    {
+      "clip_id": "sworkit_side",
+      "label": "side",
+      "correct_windows": 9,
+      "windows": 9,
+      "prediction": "side",
+      "mean_p_lunge": 0.09016532747126701,
+      "mean_p_side": 0.9095651573605008,
+      "mean_p_squat": 0.0002695364945699552
+    },
+    {
+      "clip_id": "cleveland_squat",
+      "label": "squat",
+      "correct_windows": 12,
+      "windows": 12,
+      "prediction": "squat",
+      "mean_p_lunge": 0.0007364270131802186,
+      "mean_p_side": 1.3542422339085647e-07,
+      "mean_p_squat": 0.9992634157339731
+    }
+  ]
+}

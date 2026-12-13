@@ -1,0 +1,44 @@
+{
+  "hinge_external": {
+    "baseline": {
+      "correct_videos": 1,
+      "videos": 3,
+      "correct_windows": 12,
+      "windows": 28
+    },
+    "final": {
+      "correct_videos": 2,
+      "videos": 3,
+      "correct_windows": 16,
+      "windows": 28
+    }
+  },
+  "personal_extra": {
+    "baseline": {
+      "correct_videos": 0,
+      "videos": 1,
+      "correct_windows": 0,
+      "windows": 10
+    },
+    "final": {
+      "correct_videos": 0,
+      "videos": 1,
+      "correct_windows": 0,
+      "windows": 10
+    }
+  },
+  "personal_primary": {
+    "baseline": {
+      "correct_videos": 1,
+      "videos": 3,
+      "correct_windows": 5,
+      "windows": 25
+    },
+    "final": {
+      "correct_videos": 2,
+      "videos": 3,
+      "correct_windows": 11,
+      "windows": 25
+    }
+  }
+}

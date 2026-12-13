@@ -1,0 +1,22 @@
+{
+  "frozen_at_kst": "2026-12-12T17:55:31+09:00",
+  "basis": "development-only; three validation videos; no final-test predictions used in selection",
+  "priority": ["correct validation videos", "correct validation windows", "correct lunge windows", "simpler incumbent on tie"],
+  "seed": 42,
+  "baseline": "baseline",
+  "selected_variant": "legs",
+  "selected_epoch": 15,
+  "summary": {
+    "baseline": {"epoch": 3, "videos": 2, "windows": 22, "lunge_windows": 1},
+    "legs": {"epoch": 15, "videos": 3, "windows": 28, "lunge_windows": 7},
+    "legs_knees": {"epoch": 18, "videos": 3, "windows": 28, "lunge_windows": 7}
+  },
+  "n_validation_videos": 3,
+  "n_validation_windows": 28,
+  "reason": "The leg coordinates recovered all six lunge errors and preserved the other classes. Adding explicit knee flexion did not raise accuracy or the side score in either preselected ambiguous window. Retain leg coordinates alone.",
+  "sensitivity_seeds": [42, 43, 44],
+  "released_checkpoint_sha256": {
+    "baseline.pt": "12173a7544910ecb96c5a76ab3f0502e1d433523da700903720fe331a7b6148d",
+    "final.pt": "205ddc6a8cf7cdc65614404b27c3f820dc50b87a61b433bb6debc2d33573581d"
+  }
+}
